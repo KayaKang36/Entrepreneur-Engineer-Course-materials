@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aim First, Shoot Second — Book Analysis</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400;500&family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.6.1/mermaid.min.js"></script>
+<style>
+  :root {
+    --bg: #0d0d0d;
+    --surface: #141414;
+    --card: #1a1a1a;
+    --border: #2a2a2a;
+    --accent: #c8a96e;
+    --accent2: #6ec8b4;
+    --accent3: #c86e6e;
+    --text: #e8e2d9;
+    --text-muted: #8a8278;
+    --text-dim: #5a5652;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: 15px;
+    line-height: 1.75;
+    min-height: 100vh;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 60px 60px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(200,169,110,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: #f0ead8;
+    max-width: 800px;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .subtitle {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 18px;
+    letter-spacing: 0.08em;
+  }
+
+  /* ─── INTRO BOX ─── */
+  .intro-box {
+    margin: 0 60px;
+    border: 1px solid var(--border);
+    border-top: none;
+    padding: 32px 40px;
+    background: var(--surface);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+  }
+  .intro-stat { border-left: 2px solid var(--accent); padding-left: 16px; }
+  .intro-stat .num { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--accent); }
+  .intro-stat .desc { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; }
+
+  /* ─── THESIS ─── */
+  .thesis {
+    margin: 40px 60px;
+    border: 1px solid var(--border);
+    padding: 28px 36px;
+    background: var(--card);
+    border-left: 3px solid var(--accent);
+  }
+  .thesis p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: #d8d0c4;
+    line-height: 1.65;
+  }
+
+  /* ─── TOC ─── */
+  .toc-wrapper {
+    margin: 0 60px 48px;
+    border: 1px solid var(--border);
+    padding: 28px 36px;
+    background: var(--surface);
+  }
+  .toc-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 18px;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 8px;
+  }
+  .toc-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 12px;
+    cursor: pointer;
+    transition: color 0.2s;
+    text-decoration: none;
+  }
+  .toc-item:hover { color: var(--accent); }
+  .toc-item .ch { color: var(--text-dim); width: 28px; flex-shrink: 0; }
+
+  /* ─── SECTION CARDS ─── */
+  .sections {
+    padding: 0 60px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+  }
+
+  .section-card {
+    border: 1px solid var(--border);
+    background: var(--card);
+    overflow: hidden;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .section-header {
+    padding: 28px 36px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    background: var(--surface);
+  }
+  .ch-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+  .section-title-block h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #f0ead8;
+    line-height: 1.2;
+  }
+  .section-title-block .pages {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    margin-top: 6px;
+    letter-spacing: 0.1em;
+  }
+
+  .section-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .section-left {
+    padding: 32px 36px;
+    border-right: 1px solid var(--border);
+  }
+  .section-right {
+    padding: 32px 36px;
+  }
+
+  .section-summary {
+    color: #c0b8ac;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+  }
+
+  .bullets-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 14px;
+  }
+  .bullet-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .bullet-list li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 13.5px;
+    color: #b8b0a4;
+    line-height: 1.65;
+  }
+  .bullet-list li::before {
+    content: '→';
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* Highlight variants */
+  .card-accent-2 .ch-badge { color: var(--accent2); border-color: rgba(110,200,180,0.3); }
+  .card-accent-2 .bullet-list li::before { color: var(--accent2); }
+  .card-accent-2 .section-header { border-bottom-color: rgba(110,200,180,0.2); }
+
+  .card-accent-3 .ch-badge { color: var(--accent3); border-color: rgba(200,110,110,0.3); }
+  .card-accent-3 .bullet-list li::before { color: var(--accent3); }
+
+  /* ─── DIAGRAM PANELS ─── */
+  .diagram-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 14px;
+  }
+  .mermaid-wrap {
+    background: #111;
+    border: 1px solid var(--border);
+    padding: 20px;
+    overflow-x: auto;
+    font-size: 12px;
+  }
+  .mermaid-wrap svg {
+    max-width: 100%;
+  }
+
+  /* ─── QUOTE CALLOUTS ─── */
+  .quote-strip {
+    border-top: 1px solid var(--border);
+    padding: 20px 36px;
+    background: rgba(200,169,110,0.04);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  footer .ft-l {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  footer .ft-r {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+  }
+
+  /* ─── CONSULTANT SUMMARY SECTION ─── */
+  .consultant-section {
+    padding: 80px 60px;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .consultant-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+    margin-bottom: 56px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid var(--border);
+  }
+  .consultant-badge {
+    background: var(--accent);
+    color: #0d0d0d;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 8px;
+  }
+  .consultant-header-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: #f0ead8;
+    line-height: 1.2;
+  }
+  .consultant-header-text p {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 10px;
+    line-height: 1.7;
+    max-width: 680px;
+  }
+
+  /* Five-part panel */
+  .five-parts {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  /* Tab navigation */
+  .part-tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 0;
+    overflow-x: auto;
+  }
+  .part-tab {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 12px 20px;
+    cursor: pointer;
+    color: var(--text-dim);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: color 0.2s, border-color 0.2s;
+    white-space: nowrap;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+  }
+  .part-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .part-tab:hover:not(.active) { color: var(--text-muted); }
+
+  .part-tab[data-color="p1"].active { color: var(--accent); border-bottom-color: var(--accent); }
+  .part-tab[data-color="p2"].active { color: var(--accent2); border-bottom-color: var(--accent2); }
+  .part-tab[data-color="p3"].active { color: #b4c86e; border-bottom-color: #b4c86e; }
+  .part-tab[data-color="p4"].active { color: var(--accent3); border-bottom-color: var(--accent3); }
+  .part-tab[data-color="p5"].active { color: #b46ec8; border-bottom-color: #b46ec8; }
+
+  /* Part content blocks */
+  .part-content { display: none; }
+  .part-content.active { display: block; }
+
+  .part-panel {
+    border: 1px solid var(--border);
+    border-top: none;
+    background: var(--card);
+    overflow: hidden;
+  }
+
+  .part-panel-header {
+    padding: 24px 32px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(255,255,255,0.02);
+  }
+  .part-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1;
+    opacity: 0.15;
+  }
+  .part-panel-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: #f0ead8;
+    font-weight: 700;
+  }
+  .part-panel-header .part-desc {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+  }
+
+  /* Color accents per part */
+  .p1-accent .part-number { color: var(--accent); }
+  .p2-accent .part-number { color: var(--accent2); }
+  .p3-accent .part-number { color: #b4c86e; }
+  .p4-accent .part-number { color: var(--accent3); }
+  .p5-accent .part-number { color: #b46ec8; }
+
+  /* Chapter grid inside each part */
+  .chapters-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+  .ch-panel {
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 28px;
+  }
+  .ch-panel:nth-child(3n) { border-right: none; }
+  .ch-panel:nth-last-child(-n+3) { border-bottom: none; }
+
+  .ch-panel-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 10px;
+  }
+  .ch-panel h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    color: #d8d0c4;
+    margin-bottom: 14px;
+    line-height: 1.35;
+  }
+
+  /* Numbered steps */
+  .step-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .step-list li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 12px;
+    color: #a8a09a;
+    line-height: 1.6;
+  }
+  .step-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--accent);
+    background: rgba(200,169,110,0.1);
+    border: 1px solid rgba(200,169,110,0.2);
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .p2-accent .step-num { color: var(--accent2); background: rgba(110,200,180,0.1); border-color: rgba(110,200,180,0.2); }
+  .p3-accent .step-num { color: #b4c86e; background: rgba(180,200,110,0.1); border-color: rgba(180,200,110,0.2); }
+  .p4-accent .step-num { color: var(--accent3); background: rgba(200,110,110,0.1); border-color: rgba(200,110,110,0.2); }
+  .p5-accent .step-num { color: #b46ec8; background: rgba(180,110,200,0.1); border-color: rgba(180,110,200,0.2); }
+
+  /* Golden rules */
+  .golden-rule {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #a8a09a;
+    line-height: 1.6;
+  }
+  .golden-icon {
+    font-size: 11px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* Mistakes */
+  .mistake-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #a8a09a;
+    line-height: 1.6;
+  }
+  .mistake-icon {
+    color: var(--accent3);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* Action lessons */
+  .action-item {
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .action-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .action-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #b46ec8;
+    margin-bottom: 6px;
+  }
+  .action-how {
+    font-size: 12px;
+    color: #a8a09a;
+    line-height: 1.65;
+  }
+  .action-how strong {
+    color: #c8b8d8;
+    font-weight: normal;
+    font-style: italic;
+  }
+
+  /* Part-level callout bar */
+  .part-callout {
+    padding: 20px 32px;
+    background: rgba(200,169,110,0.04);
+    border-top: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.06em;
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .part-callout span { color: var(--accent); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* stagger each card */
+  .section-card:nth-child(1)  { animation-delay: 0.05s; }
+  .section-card:nth-child(2)  { animation-delay: 0.10s; }
+  .section-card:nth-child(3)  { animation-delay: 0.15s; }
+  .section-card:nth-child(4)  { animation-delay: 0.20s; }
+  .section-card:nth-child(5)  { animation-delay: 0.25s; }
+  .section-card:nth-child(6)  { animation-delay: 0.30s; }
+  .section-card:nth-child(7)  { animation-delay: 0.35s; }
+  .section-card:nth-child(8)  { animation-delay: 0.40s; }
+  .section-card:nth-child(9)  { animation-delay: 0.45s; }
+  .section-card:nth-child(10) { animation-delay: 0.50s; }
+  .section-card:nth-child(11) { animation-delay: 0.55s; }
+  .section-card:nth-child(12) { animation-delay: 0.60s; }
+
+  @media (max-width: 900px) {
+    header, .intro-box, .thesis, .toc-wrapper, .sections, footer, .consultant-section {
+      padding-left: 24px; padding-right: 24px;
+    }
+    .intro-box { margin-left: 24px; margin-right: 24px; grid-template-columns: 1fr; }
+    .thesis { margin-left: 24px; margin-right: 24px; }
+    .toc-wrapper { margin-left: 24px; margin-right: 24px; }
+    .section-body { grid-template-columns: 1fr; }
+    .section-left { border-right: none; border-bottom: 1px solid var(--border); }
+    .chapters-grid { grid-template-columns: 1fr; }
+    .ch-panel { border-right: none; border-bottom: 1px solid var(--border); }
+    .ch-panel:last-child { border-bottom: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="label">Senior Book Analysis · Corporate Digital Series</div>
+  <h1><em>Aim First, Shoot Second</em></h1>
+  <div class="subtitle">Playbook for Entrepreneurship in Today's Digital Society &nbsp;·&nbsp; 12 Chapters &nbsp;·&nbsp; 62 Pages</div>
+</header>
+
+<div class="intro-box">
+  <div class="intro-stat">
+    <div class="num">12</div>
+    <div class="desc">Thematic Chapters</div>
+  </div>
+  <div class="intro-stat">
+    <div class="num">3</div>
+    <div class="desc">Core Pillars: Think → Build → Scale</div>
+  </div>
+  <div class="intro-stat">
+    <div class="num">∞</div>
+    <div class="desc">Sports Metaphors & Case Studies</div>
+  </div>
+</div>
+
+<div class="thesis">
+  <p>"Entrepreneurship in the digital age demands a new balance: think precisely and selectively — aim first — then act swiftly and iteratively — shoot second. The book rejects both the paralysis of over-planning and the recklessness of pure execution culture."</p>
+</div>
+
+<div class="toc-wrapper">
+  <div class="toc-title">Table of Contents</div>
+  <div class="toc-grid">
+    <a class="toc-item" href="#ch1"><span class="ch">01</span> Reading Guide</a>
+    <a class="toc-item" href="#ch2"><span class="ch">02</span> Ideas</a>
+    <a class="toc-item" href="#ch3"><span class="ch">03</span> Competence</a>
+    <a class="toc-item" href="#ch4"><span class="ch">04</span> Teams &amp; Leadership</a>
+    <a class="toc-item" href="#ch5"><span class="ch">05</span> Why &amp; How</a>
+    <a class="toc-item" href="#ch6"><span class="ch">06</span> Free Resources</a>
+    <a class="toc-item" href="#ch7"><span class="ch">07</span> Planning</a>
+    <a class="toc-item" href="#ch8"><span class="ch">08</span> Development &amp; Marketing</a>
+    <a class="toc-item" href="#ch9"><span class="ch">09</span> Operations &amp; Feedback Loops</a>
+    <a class="toc-item" href="#ch10"><span class="ch">10</span> Financing</a>
+    <a class="toc-item" href="#ch11"><span class="ch">11</span> Scaling</a>
+    <a class="toc-item" href="#ch12"><span class="ch">12</span> Success</a>
+  </div>
+</div>
+
+<div class="sections">
+
+  <!-- ══════════════════════════════════════ CHAPTER 1 ══ -->
+  <div class="section-card" id="ch1">
+    <div class="section-header">
+      <div class="ch-badge">Chapter 01</div>
+      <div class="section-title-block">
+        <h2>Reading Guide: The Digital Entrepreneurship Mindset</h2>
+        <div class="pages">Pages 1–4 &nbsp;·&nbsp; Foundation</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="section-left">
+        <p class="section-summary">
+          The book opens by challenging the dominant "execution is everything" dogma of digital startups. The author argues that the shift to digital society has not eliminated the need for clear thinking — it has merely changed its form. In the pre-digital era, lengthy business plans were necessary because development costs were high and customer preferences were stable. Today, costs are low and tastes shift rapidly, meaning entrepreneurs must aim precisely at the things that genuinely matter, rather than trying to think about everything.
+        </p>
+        <div class="bullets-label">Core Arguments</div>
+        <ul class="bullet-list">
+          <li>Digital tools are now as powerful as a moon lander in your pocket — yet most entrepreneurs underutilize them for structured thinking, not just execution.</li>
+          <li>Thoughts and actions are intertwined: smart acting reflects smart thinking. Purely "non-thinking" action is a myth and a dangerous one.</li>
+          <li>The real challenge is radical selectivity — thinking deeply about the few things that matter most, and ignoring the rest.</li>
+        </ul>
+      </div>
+      <div class="section-right">
+        <div class="diagram-label">Concept Diagram · The Aim-First Framework</div>
+        <div class="mermaid-wrap">
+          <div class="mermaid">
+flowchart TD
+    A[/"Old World: Big Plans\n(stable markets, high costs)"/] -->|Digitalization| B[/"New World: Low Costs\n(volatile preferences)"/]
+    B --> C{{"Core Tension"}}
+    C --> D["Only Execute\n(shoot without aiming)"]
+    C --> E["Only Analyze\n(aim but never shoot)"]
+    C --> F["Aim First, Shoot Second\n✓ Selective Thinking + Fast Action"]
+    D -.->|risk| G["Wasted resources,\nwrong direction"]
+    E -.->|risk| H["World passes you by"]
+    F --> I["Entrepreneurial\nSuccess"]
+    style F fill:#2a2010,stroke:#c8a96e,color:#c8a96e
+    style I fill:#1a2a20,stroke:#6ec8b4,color:#6ec8b4
+    style G fill:#2a1010,stroke:#c86e6e,color:#c86e6e
+    style H fill:#2a1010,stroke:#c86e6e,color:#c86e6e
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="quote-strip">"It does matter a lot how we aim, when we aim. The key lies in thinking about the really important things in a smart way, and skipping the less important ones."</div>
+  </div>
+
+  <!-- ══════════════════════════════════════ CHAPTER 2 ══ -->
+  <div class="section-card card-accent-2" id="ch2">
+    <div class="section-header">
+      <div class="ch-badge">Chapter 02</div>
+      <div class="section-title-block">
+        <h2>Ideas: Beyond Needs — Pain, Gain &amp; Desire</h2>
+        <div class="pages">Pages 5–11 &nbsp;·&nbsp; Ideation</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="section-left">
+        <p class="section-summary">
+          The chapter dismantles the conventional wisdom of "find the customer need." In a fully digitalized society, people's preferences are not purely rational, and many transformative ventures — Spotify, Snapchat, Virgin Galactic — addressed desire, pain, or "just fun" rather than a stated need. Expert advisors are especially poor judges of ideas outside their direct experience, as the Facebook-Summers anecdote illustrates. The entrepreneur's own interest and emotional investment in the problem is a better starting signal than expert approval.
+        </p>
+        <div class="bullets-label">Core Arguments</div>
+        <ul class="bullet-list">
+          <li>Experience is situational: even top experts (e.g. Harvard Business School's Larry Summers dismissing Facebook) have "non-digital experience" blind spots that make them unreliable judges of digital ideas.</li>
+          <li>Entrepreneurs should think beyond "needs" to include pain, gain, desire, and fun — these are equally valid triggers for a successful venture in digital times.</li>
+          <li>Your own interest and caring about the problem is a genuine competitive advantage, not just a personal trait — energetic, passionate people are harder to beat on their own turf.</li>
+        </ul>
+      </div>
+      <div class="section-right">
+        <div class="diagram-label">Concept Diagram · Idea Evaluation Spectrum</div>
+        <div class="mermaid-wrap">
+          <div class="mermaid">
+quadrantChart
+    title Idea Evaluation: Expert Opinion vs. Digital Relevance
+    x-axis Low Expert Approval --> High Expert Approval
+    y-axis Low Digital Relevance --> High Digital Relevance
+    quadrant-1 "Validate & Scale"
+    quadrant-2 "Trust Your Gut"
+    quadrant-3 "Reconsider"
+    quadrant-4 "Traditional Path"
+    Spotify: [0.2, 0.95]
+    Snapchat: [0.15, 0.85]
+    Facebook: [0.1, 0.98]
+    Virgin Galactic: [0.3, 0.6]
+    Traditional MBA Idea: [0.9, 0.3]
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="quote-strip">"There is not that much to say that an experienced person is better at judging an idea than a rookie, particularly nowadays when so many ideas are utilizing today's digital possibilities."</div>
+  </div>
+
+  <!-- ══════════════════════════════════════ CHAPTER 3 ══ -->
+  <div class="section-card" id="ch3">
+    <div class="section-header">
+      <div class="ch-badge">Chapter 03</div>
+      <div class="section-title-block">
+        <h2>Competence: Becoming, Not Just Being</h2>
+        <div class="pages">Pages 12–17 &nbsp;·&nbsp; Self &amp; Team Development</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="section-left">
+        <p class="section-summary">
+          Competence is not a fixed genetic gift — it is something that is built over time through deliberate practice, the right environment, and willingness to develop. The chapter challenges the cult of "talent," referencing the 10,000-hour research from the book Peak. Case studies of Jan Železný (javelin champion with a difficult early life), Michael Phelps (unusually proportioned body), and Elisabeth Holmes (competence borrowed from others without substance) show that both nature and nurture interact — but the will to develop is more actionable than innate talent.
+        </p>
+        <div class="bullets-label">Core Arguments</div>
+        <ul class="bullet-list">
+          <li>Talent is partly a myth: human height, skill, and creativity are jointly shaped by genetics, culture, nutrition, and deliberate practice — not a simple genetic lottery.</li>
+          <li>Entrepreneurs can "borrow" competence from team members and role models; what matters is finding and assembling the right mix, not personally mastering everything.</li>
+          <li>Personality identity (your "shirt") is a genuine competitive edge — being the best version of yourself is something no competitor can replicate.</li>
+        </ul>
+      </div>
+      <div class="section-right">
+        <div class="diagram-label">Concept Diagram · Competence Development Loop</div>
+        <div class="mermaid-wrap">
+          <div class="mermaid">
+flowchart LR
+    A([Current Self]) --> B[Deliberate Practice\n10,000 hrs principle]
+    B --> C[Skill Accumulation]
+    C --> D[Environment & Team]
+    D --> E[Feedback & Failure]
+    E --> F([Better Self])
+    F -->|iterate| B
+    G([Role Models]) -->|borrow competence| D
+    H([Personality — Your 'Shirt']) -->|unique moat| A
+    style A fill:#1a1a2a,stroke:#6e6ec8,color:#a0a0e0
+    style F fill:#1a2a1a,stroke:#6ec8b4,color:#6ec8b4
+    style H fill:#2a1a10,stroke:#c8a96e,color:#c8a96e
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="quote-strip">"As humans we not only are — we become. Facebook, Alibaba, Tesla — none of these people was born into what they are today."</div>
+  </div>
+
+  <!-- ══════════════════════════════════════ CHAPTER 4 ══ -->
+  <div class="section-card card-accent-2" id="ch4">
+    <div class="section-header">
+      <div class="ch-badge">Chapter 04</div>
+      <div class="section-title-block">
+        <h2>Teams &amp; Leadership: Juggling While Dancing Tango</h2>
+        <div class="pages">Pages 18–27 &nbsp;·&nbsp; People &amp; Organisation</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="section-left">
+        <p class="section-summary">
+          Leadership in digital times is less about formal authority and more about winning acceptance from the people being led. The chapter uses cycling (40% energy saved by drafting behind a leader), tango (leader and follower roles) and volleyball's libero position to argue that a team is not the sum of individual talents but a system of complementary roles. Digitalization has made trust and transparency more critical — team members can now easily coordinate around the leader, making authentic motivation contagious and manufactured motivation quickly exposed.
+        </p>
+        <div class="bullets-label">Core Arguments</div>
+        <ul class="bullet-list">
+          <li>Leadership must be earned, not assigned: a formal title means nothing if the team does not accept you — the fired NBA coach David Blatt being undermined by LeBron James illustrates this vividly.</li>
+          <li>The right team structure is role-specific (like volleyball's libero who never attacks but creates space): defining positions by what they do contextually, not by job title, produces better outcomes.</li>
+          <li>Motivation is contagious: a leader's behavior signals to the entire team what is acceptable — digital transparency makes this effect stronger and faster than ever before.</li>
+        </ul>
+      </div>
+      <div class="section-right">
+        <div class="diagram-label">Concept Diagram · Leadership Ecosystem</div>
+        <div class="mermaid-wrap">
+          <div class="mermaid">
+flowchart TD
+    L["Leader\n(Qualified by Team)"]
+    L --> A["Sets Direction\n& 'Why'"]
+    L --> B["Models Behavior\n(contagious motivation)"]
+    L --> C["Enables Roles\n(libero principle)"]
+    T1["Specialist A"] & T2["Specialist B"] & T3["Specialist C"] --> SYS[("Team System\n> Sum of Parts")]
+    C --> T1 & T2 & T3
+    SYS --> OUT["Venture Output"]
+    TRUST["Digital Trust\n& Transparency"] -->|amplifies| L
+    TRUST -->|connects| SYS
+    style L fill:#1a2010,stroke:#6ec8b4,color:#6ec8b4
+    style SYS fill:#2a1a10,stroke:#c8a96e,color:#c8a96e
+    style TRUST fill:#101a2a,stroke:#6e6ec8,color:#a0a0e0
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="quote-strip">"Leadership is far more about how to lead, and about the ones being led, than it is about the leader as a person."</div>
+  </div>
+
+  <!-- ══════════════════════════════════════ CHAPTER 5 ══ -->
+  <div class="section-card card-accent-3" id="ch5">
+    <div class="section-header">
+      <div class="ch-badge">Chapter 05</div>
+      <div class="section-title-block">
+        <h2>Why &amp; How: The Two Neglected Questions</h2>
+        <div class="pages">Pages ~24–27 &nbsp;·&nbsp; Team Alignment</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="section-left">
+        <p class="section-summary">
+          Most teams rush to "what to do" without discussing why they want to do it or how they will work together. This gap — illustrated by Boo.com's collapse despite $100M+ in funding and Kareem Abdul-Jabbar's philosophy of "the right thing at the right time" — is among the most common reasons ventures fail mid-journey. The Eisenhower Prioritization Matrix and the example of speed skater Nils van der Poel's deeply thought-through training program show that methodically refining the "how" is as important as choosing the right "what."
+        </p>
+        <div class="bullets-label">Core Arguments</div>
+        <ul class="bullet-list">
+          <li>Teams that share a clear "why" can tolerate disagreements on "what" — but teams that only agree on "what" and can't align on "why" or "how" tend to fall apart over operational friction.</li>
+          <li>High performers think intensely about their method of working, not just their goals — "well-thought-out hows" compound into outsized results (van der Poel's chips-and-beer weekend being a planned recovery strategy).</li>
+          <li>The Eisenhower matrix reveals that urgency and importance diverge constantly — entrepreneurs who conflate them waste energy on urgent-but-unimportant tasks while ignoring what truly moves the venture forward.</li>
+        </ul>
+      </div>
+      <div class="section-right">
+        <div class="diagram-label">Concept Diagram · Why–How–What Alignment</div>
+        <div class="mermaid-wrap">
+          <div class="mermaid">
+graph TD
+    WHY["WHY\n(Purpose, Mission, Values)"]
+    HOW["HOW\n(Working Methods, Daily Habits)"]
+    WHAT["WHAT\n(Deliverables, Goals)"]
+    WHY --> HOW --> WHAT
+    WHY -->|"misalignment here\n→ team breaks apart"| FAIL1["💥 Long-term breakdown"]
+    HOW -->|"neglected here\n→ junk miles & burnout"| FAIL2["💥 Inefficiency spiral"]
+    WHAT -->|"over-focused here\n→ tactic without strategy"| FAIL3["💥 Short-term sprinting"]
+    style WHY fill:#2a1010,stroke:#c86e6e,color:#c86e6e
+    style HOW fill:#1a1a2a,stroke:#6e6ec8,color:#a0a0e0
+    style WHAT fill:#1a2a1a,stroke:#6ec8b4,color:#6ec8b4
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="quote-strip">"A team easily gets into trouble a while later, and then easily just breaks down if the members cannot agree on why, and how, to do things."</div>
+  </div>
+
+  <!-- ══════════════════════════════════════ CHAPTER 6 ══ -->
+  <div class="section-card" id="ch6">
+    <div class="section-header">
+      <div class="ch-badge">Chapter 06</div>
+      <div class="section-title-block">
+        <h2>Free Resources: The Digital Rabbit Model</h2>
+        <div class="pages">Pages 28–35 &nbsp;·&nbsp; Strategic Analysis</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="section-left">
+        <p class="section-summary">
+          Digitalization has unleashed an unprecedented set of free or low-cost analytical resources that entrepreneurs rarely use to their full potential. The chapter introduces the "rabbit model" — an analogy to how rabbits disrupted Australia's entire ecosystem when introduced — as a mental framework for how digital powers "arrive" in an industry and force every actor to find a new equilibrium. Combined with Moore's Law (computing power doubles every two years at the same price), entrepreneurs can develop structured, forward-looking hypotheses about how their competitive landscape will evolve.
+        </p>
+        <div class="bullets-label">Core Arguments</div>
+        <ul class="bullet-list">
+          <li>Moore's Law functions like an oil tanker: even if you stop the engine today, the consequences continue rolling forward — giving entrepreneurs a rare, reliable tool to reason about the future of digital costs and capabilities.</li>
+          <li>The rabbit model predicts that when digital power enters an industry, it destabilizes existing roles (competitors, suppliers, customers), creating a transition period before a new equilibrium emerges — which entrepreneurs can map and exploit.</li>
+          <li>Leveraging free digital analytical tools (web search, smartphone-based research) in a disciplined 3–5 minute deep dive is itself a competitive advantage that most founders underuse.</li>
+        </ul>
+      </div>
+      <div class="section-right">
+        <div class="diagram-label">Concept Diagram · The Digital Rabbit Model</div>
+        <div class="mermaid-wrap">
+          <div class="mermaid">
+flowchart LR
+    ML["Moore's Law\n(2× power / 2 yrs)"] --> DIG["Digital Power\nEnters Industry"]
+    DIG --> ECO[("Existing Ecosystem\n(competitors, customers,\nsuppliers)")]
+    ECO --> UNBAL["Unbalanced State\n(disruption / rabbit arrival)"]
+    UNBAL --> ACTORS["All Actors\nReposition"]
+    ACTORS --> NEW["New Equilibrium\n(new business network)"]
+    NEW -->|"next wave"| DIG
+    ENT["Entrepreneur"] -->|"maps transition"| UNBAL
+    ENT -->|"exploits gap"| ACTORS
+    style DIG fill:#2a2010,stroke:#c8a96e,color:#c8a96e
+    style NEW fill:#1a2a1a,stroke:#6ec8b4,color:#6ec8b4
+    style ENT fill:#101a2a,stroke:#6e6ec8,color:#a0a0e0
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="quote-strip">"We can start working on things we don't know how to solve yet. Things can become easier and simpler, and cheaper, more or less by themselves further on."</div>
+  </div>
+
+  <!-- ══════════════════════════════════════ CHAPTER 7 ══ -->
+  <div class="section-card card-accent-2" id="ch7">
+    <div class="section-header">
+      <div class="ch-badge">Chapter 07</div>
+      <div class="section-title-block">
+        <h2>Planning: Sketches, Not Business Plans</h2>
+        <div class="pages">Pages 36–38 &nbsp;·&nbsp; Strategic Planning</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="section-left">
+        <p class="section-summary">
+          In digital times, the "big business plan" of the pre-digital era is analogous to a painter's finished painting — a goal, not a starting point. What entrepreneurs need instead are sketches: rough, internally balanced overviews of a venture that help them visualize direction, attract early collaborators or funders, and stretch all the necessary muscles before the real game begins. The Business Model Canvas, freediving's mammalian reflex, and skydiver pre-checks are used as metaphors for useful but non-binding preparation.
+        </p>
+        <div class="bullets-label">Core Arguments</div>
+        <ul class="bullet-list">
+          <li>A sketch is not a plan — it exists to clarify direction and surface blind spots, not to predict the future with false precision. Detailed numbers in a sketch create dangerous inconsistency and false confidence.</li>
+          <li>A good venture sketch has "inner balance": rough estimates that are consistently rough across all dimensions, rather than being oddly detailed in some areas and vague in others.</li>
+          <li>Today's web tools allow a useful sketch to be completed in days rather than months — making over-investment in planning not just wasteful but a competitive disadvantage.</li>
+        </ul>
+      </div>
+      <div class="section-right">
+        <div class="diagram-label">Concept Diagram · Sketch vs. Plan Spectrum</div>
+        <div class="mermaid-wrap">
+          <div class="mermaid">
+xychart-beta
+    title "Time Spent vs. Insight Gained"
+    x-axis ["Quick Sketch\n(1–3 days)", "Moderate Plan\n(1–2 wks)", "Deep Business Plan\n(months)"]
+    y-axis "Insight / Value Gained" 0 --> 100
+    bar [70, 82, 60]
+    line [70, 82, 60]
+          </div>
+        </div>
+        <div style="margin-top:16px; font-family:'DM Mono',monospace; font-size:11px; color:var(--text-dim); line-height:1.6;">
+          ↑ The chart illustrates diminishing returns: a quick sketch captures ~85% of the strategic insight at a fraction of the time. Over-planning often creates false precision while masking real unknowns.
+        </div>
+      </div>
+    </div>
+    <div class="quote-strip">"A sketch is just a sketch, and should only be considered as a sketch. It's actually not even possible to know if you have lost your way without an original target ever existing."</div>
+  </div>
+
+  <!-- ══════════════════════════════════════ CHAPTER 8 ══ -->
+  <div class="section-card card-accent-3" id="ch8">
+    <div class="section-header">
+      <div class="ch-badge">Chapter 08</div>
+      <div class="section-title-block">
+        <h2>Development &amp; Marketing: Testing &amp; Failing Fast</h2>
+        <div class="pages">Pages 39–45 &nbsp;·&nbsp; Lean Execution</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="section-left">
+        <p class="section-summary">
+          Developing a venture is a learning journey — what works and what doesn't is discovered only through testing with real people. This chapter synthesizes Eric Ries's Lean Startup method with the author's own framework: the key is to get access to test pilots and early customers as soon as possible, and to treat every failure as a data point. Speedo's pivot after the full-body swimsuit ban (creating a system of cap + goggles + suit instead of rebuilding the suit) illustrates how truly innovative development sometimes means reframing the entire problem rather than iterating on the same solution.
+        </p>
+        <div class="bullets-label">Core Arguments</div>
+        <ul class="bullet-list">
+          <li>The only way to truly know what customers want is to test with them — surveys are slow and unreliable in digital times; direct testing via digital feedback loops is faster, cheaper, and more honest.</li>
+          <li>Strategic "hooked-but-not-launched" plays (like Glassdoor starting as a salary transparency tool to build traffic before launching job recruitment) are valid development techniques — hooking users before the final product exists.</li>
+          <li>When stuck after a failure, the answer may not be to iterate but to reframe the entire problem from a new angle — as Speedo did by attacking the regulatory constraint as a system design challenge.</li>
+        </ul>
+      </div>
+      <div class="section-right">
+        <div class="diagram-label">Concept Diagram · The Lean Development Loop</div>
+        <div class="mermaid-wrap">
+          <div class="mermaid">
+flowchart TD
+    IDEA["Venture Idea"] --> SKETCH["Quick Sketch\n(Business Model Canvas)"]
+    SKETCH --> BUILD["Build MVP /\nEarly Prototype"]
+    BUILD --> TEST["Test with Real\nPilots / Customers"]
+    TEST --> LEARN{"Learn"}
+    LEARN -->|"works"| ITERATE["Improve &\nScale"]
+    LEARN -->|"fails"| REFRAME{"Reframe?"}
+    REFRAME -->|"iterate same"| BUILD
+    REFRAME -->|"new approach"| IDEA2["Redesign\nCore Problem"]
+    IDEA2 --> BUILD
+    ITERATE --> MKTG["Dev + Marketing\n(same activity)"]
+    style LEARN fill:#1a2a2a,stroke:#6ec8b4,color:#6ec8b4
+    style REFRAME fill:#2a2010,stroke:#c8a96e,color:#c8a96e
+    style MKTG fill:#2a1010,stroke:#c86e6e,color:#c86e6e
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="quote-strip">"Developing a venture is actually very similar to a learning journey, gradually learning what works and what doesn't, finally ending up in a situation where one 'knows.'"</div>
+  </div>
+
+  <!-- ══════════════════════════════════════ CHAPTER 9 ══ -->
+  <div class="section-card" id="ch9">
+    <div class="section-header">
+      <div class="ch-badge">Chapter 09</div>
+      <div class="section-title-block">
+        <h2>Operations &amp; Digital Feedback Loops</h2>
+        <div class="pages">Pages 46–50 &nbsp;·&nbsp; Data &amp; Tracking</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="section-left">
+        <p class="section-summary">
+          Digital connectivity has transformed operations: the 500,000 Scania trucks with internet connections represent a new world where real-time tracking replaces slow customer surveys. Spotify knowing your most-played songs better than you do illustrates how data can exceed self-reported preferences. The chapter argues that digital feedback loops — when treated seriously — can subsume what was previously separate marketing, R&D, and operations activity, allowing small teams to achieve what previously required large organizations.
+        </p>
+        <div class="bullets-label">Core Arguments</div>
+        <ul class="bullet-list">
+          <li>Real-time tracking and digital data collection is structurally superior to customer surveys in speed, cost, and honesty — companies that still rely mainly on surveys face an increasingly severe disadvantage.</li>
+          <li>A "good Q" is a Q asked in a situation where you already know why you're asking — poorly designed questions yield poorly designed answers, and bad data is often worse than no data.</li>
+          <li>Digital feedback loops can effectively replace the traditional internal division between marketing, R&D, and operations — a fundamental restructuring of how digital ventures organize themselves.</li>
+        </ul>
+      </div>
+      <div class="section-right">
+        <div class="diagram-label">Concept Diagram · Digital Feedback Loop vs. Traditional</div>
+        <div class="mermaid-wrap">
+          <div class="mermaid">
+flowchart LR
+    subgraph OLD["Traditional Model"]
+        direction TB
+        S1["Customer Survey\n(weeks/months)"] --> S2["R&D Analysis"]
+        S2 --> S3["Marketing Response"]
+        S3 --> S1
+    end
+    subgraph NEW["Digital Feedback Loop"]
+        direction TB
+        D1["Real-Time\nDigital Tracking"] --> D2["Instant Data\n(e.g. Spotify, Scania trucks)"]
+        D2 --> D3["Adaptive\nOperations"]
+        D3 --> D1
+    end
+    OLD -->|"replaced by"| NEW
+    style OLD fill:#2a1010,stroke:#c86e6e,color:#c86e6e
+    style NEW fill:#1a2a1a,stroke:#6ec8b4,color:#6ec8b4
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="quote-strip">"Testing and using a digital feedback loop can actually become more or less the same thing as marketing. Compared to digital tracking, customer surveys are a pretty slow way to collect data."</div>
+  </div>
+
+  <!-- ══════════════════════════════════════ CHAPTER 10 ══ -->
+  <div class="section-card card-accent-2" id="ch10">
+    <div class="section-header">
+      <div class="ch-badge">Chapter 10</div>
+      <div class="section-title-block">
+        <h2>Financing: Free Lunches &amp; Venture Capitalists</h2>
+        <div class="pages">Pages 51–54 &nbsp;·&nbsp; Funding Strategy</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="section-left">
+        <p class="section-summary">
+          The chapter opens with a cautionary tale of Anna, Calle, and Sven — founders who accepted venture capital and watched their company slowly shift direction until the VC owned the majority and the founders' vision was diluted beyond recognition. Financing is not neutral: external capital brings external influence, expectations of 10–30× returns, and time pressure that can actively harm a digital venture's natural development cycle. The chapter contrasts "free lunch" financing (friends, family) with the cold logic of VC — and argues neither is inherently right or wrong, but both must be understood clearly.
+        </p>
+        <div class="bullets-label">Core Arguments</div>
+        <ul class="bullet-list">
+          <li>Venture capital is structurally oriented toward fast failure or fast success — VC firms expect the majority of their portfolio to fail, which creates incentives misaligned with steady, patient venture development.</li>
+          <li>The entrepreneur's understanding of finance is itself a competitive advantage: being able to speak the language of financial actors, without ceding control, prevents the fate of Anna, Calle, and Sven.</li>
+          <li>Digitalization has dramatically lowered the cost of development — meaning many ventures that previously required external funding can now be bootstrapped further before needing capital, preserving founder control.</li>
+        </ul>
+      </div>
+      <div class="section-right">
+        <div class="diagram-label">Concept Diagram · Funding Landscape &amp; Tradeoffs</div>
+        <div class="mermaid-wrap">
+          <div class="mermaid">
+flowchart TD
+    NEED["Capital Need"] --> OPT1["Bootstrapping\n(low cost digital era)"]
+    NEED --> OPT2["Friends & Family\n('free lunch')"]
+    NEED --> OPT3["Venture Capital\n(10–30× return expectation)"]
+    OPT1 --> R1["✓ Full control\n✓ Slower growth\n✗ Resource constrained"]
+    OPT2 --> R2["✓ Flexible terms\n✓ Low pressure\n✗ Limited scale"]
+    OPT3 --> R3["✓ Fast growth potential\n✗ Dilution risk\n✗ Speed pressure\n✗ Direction conflict"]
+    R3 -->|"worst case"| FAIL["Founder vision lost\n(Anna, Calle & Sven)"]
+    style OPT1 fill:#1a2a1a,stroke:#6ec8b4,color:#6ec8b4
+    style OPT3 fill:#2a1a10,stroke:#c8a96e,color:#c8a96e
+    style FAIL fill:#2a1010,stroke:#c86e6e,color:#c86e6e
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="quote-strip">"You might get a free lunch from mom and dad, or a good friend, but not from venture capitalists. Free lunches have always been seriously difficult to find."</div>
+  </div>
+
+  <!-- ══════════════════════════════════════ CHAPTER 11 ══ -->
+  <div class="section-card card-accent-3" id="ch11">
+    <div class="section-header">
+      <div class="ch-badge">Chapter 11</div>
+      <div class="section-title-block">
+        <h2>Scaling: Hourglass Organisations &amp; Scalable Jobs</h2>
+        <div class="pages">Pages 55–57 &nbsp;·&nbsp; Growth Architecture</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="section-left">
+        <p class="section-summary">
+          Scaling in the digital era looks radically different from the industrial pyramid model. Waze was sold to Google for $1.3B with fewer than 100 employees — a structure impossible 30 years ago. Digital tools allow ventures to become scalable without proportional headcount growth. The future of large organizations, the chapter argues, will increasingly resemble an hourglass (high-tech low-level soldiers + digitally-savvy senior decision-makers, with few middle managers) rather than the industrial pyramid. Entrepreneurs should design their ventures around this future, not the legacy structure.
+        </p>
+        <div class="bullets-label">Core Arguments</div>
+        <ul class="bullet-list">
+          <li>Traditionally scalable jobs — musician, athlete, author — were rare. Digitalization has democratized scalability so that almost anyone with a valuable skill can now build a scalable income stream without a large team.</li>
+          <li>The organizational pyramid is becoming the hourglass: strong technical execution at the base, strategic leadership at the top, and thin middle management — a structure naturally aligned with how digital ventures operate.</li>
+          <li>Strong individual contributors ("difficult people" like Zlatan Ibrahimović) require a different leadership approach — they need strong peers and a strong coach who can hold their own, not hierarchical management.</li>
+        </ul>
+      </div>
+      <div class="section-right">
+        <div class="diagram-label">Concept Diagram · From Pyramid to Hourglass</div>
+        <div class="mermaid-wrap">
+          <div class="mermaid">
+flowchart TD
+    subgraph PYR["Industrial Pyramid (Old)"]
+        P1["Senior Leadership (few)"]
+        P2["Middle Management (many)"]
+        P3["Execution Layer (many)"]
+        P1 --- P2 --- P3
+    end
+    subgraph HG["Digital Hourglass (New)"]
+        H1["Senior Strategy\n(digitally savvy, few)"]
+        H2["⟨ minimal middle ⟩"]
+        H3["High-Tech Execution\n(smart, autonomous, few)"]
+        H1 --- H2 --- H3
+    end
+    PYR -->|"digitalization"| HG
+    style H1 fill:#1a2a1a,stroke:#6ec8b4,color:#6ec8b4
+    style H2 fill:#1a1a1a,stroke:#444,color:#666
+    style H3 fill:#2a1a10,stroke:#c8a96e,color:#c8a96e
+    style P2 fill:#2a1010,stroke:#c86e6e,color:#c86e6e
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="quote-strip">"Digital tools of today can today help nearly all of us get scalable jobs. Traditionally, scalable jobs have only been for the few."</div>
+  </div>
+
+  <!-- ══════════════════════════════════════ CHAPTER 12 ══ -->
+  <div class="section-card" id="ch12">
+    <div class="section-header">
+      <div class="ch-badge">Chapter 12</div>
+      <div class="section-title-block">
+        <h2>Success: Right Focus, Right Timing, Serial Naïvety</h2>
+        <div class="pages">Pages 58–62 &nbsp;·&nbsp; Final Framework</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="section-left">
+        <p class="section-summary">
+          The closing chapter reframes what success means for the digital entrepreneur. NFL coach Bill Walsh celebrated well-executed plays regardless of whether they resulted in wins — success is a consequence of process, not a target in itself. Profit is similarly a lagging indicator, not a guiding star for the early stages of a venture. Timing matters enormously, but cannot be fully controlled — only approximated through the rabbit model and good analytical work. The chapter closes with the concept of "serial naïvety": successful serial entrepreneurs retain the fearlessness of their first venture by deliberately choosing not to become paralyzed by the knowledge of how hard it is.
+        </p>
+        <div class="bullets-label">Core Arguments</div>
+        <ul class="bullet-list">
+          <li>Success is not a valid focus in the early stages — focusing on serving people well and executing correctly is the process that produces success as a byproduct, not the reverse.</li>
+          <li>Timing is a key factor in entrepreneurship but cannot be designed in advance; the rabbit model allows entrepreneurs to reason about likely windows, improving (but not guaranteeing) timing accuracy.</li>
+          <li>"Serial naïvety" — the ability to act as if you don't know how difficult the journey will be — is itself a learnable skill. Exposure therapy (doing it anyway) gradually converts fear into competence.</li>
+        </ul>
+      </div>
+      <div class="section-right">
+        <div class="diagram-label">Concept Diagram · The Success Flywheel</div>
+        <div class="mermaid-wrap">
+          <div class="mermaid">
+flowchart TD
+    NAIV["Serial Naïvety\n(act despite knowing the risk)"]
+    NAIV --> ACT["Take Entrepreneurial\nAction"]
+    ACT --> EXEC["Execute with\nRight Focus & How"]
+    EXEC --> SERV["Serve People /\nUsers Well"]
+    SERV --> PROF["Profit &\nSuccess (byproduct)"]
+    PROF --> EXP["Experience &\nFearlessness"]
+    EXP --> NAIV
+    TIME["Timing\n(rabbit model\n+ good analysis)"] -->|"improves probability"| ACT
+    style NAIV fill:#2a1a10,stroke:#c8a96e,color:#c8a96e
+    style PROF fill:#1a2a1a,stroke:#6ec8b4,color:#6ec8b4
+    style TIME fill:#101a2a,stroke:#6e6ec8,color:#a0a0e0
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="quote-strip">"The longer we seem to wait, the higher the barrier for new things we seem to create for ourselves. But if we just once manage to step out of our own comfort zones, the likelihood is higher that we will do it again, and again."</div>
+  </div>
+
+</div><!-- /sections -->
+
+<!-- ════════════════════════════════════════════════════════
+     CONSULTANT SUMMARY — 5-PART FRAMEWORK
+     ════════════════════════════════════════════════════════ -->
+<section class="consultant-section">
+
+  <div class="consultant-header">
+    <div class="consultant-badge">Expert Consultant Summary</div>
+    <div class="consultant-header-text">
+      <h2>The Complete 5-Part Playbook</h2>
+      <p>A structured extraction of the entire book's practical intelligence: the core problem each chapter solves, the step-by-step method, the author's golden rules, the mistakes to avoid, and — most importantly — exactly how to act on each lesson today. Navigate the five dimensions below using the tabs.</p>
+    </div>
+  </div>
+
+  <!-- ── TAB NAVIGATION ── -->
+  <div class="part-tabs">
+    <button class="part-tab active" data-color="p1" onclick="showPart(0)">① Core Problem</button>
+    <button class="part-tab" data-color="p2" onclick="showPart(1)">② Step-by-Step Method</button>
+    <button class="part-tab" data-color="p3" onclick="showPart(2)">③ Golden Rules</button>
+    <button class="part-tab" data-color="p4" onclick="showPart(3)">④ Mistakes to Avoid</button>
+    <button class="part-tab" data-color="p5" onclick="showPart(4)">⑤ Actionable Lessons</button>
+  </div>
+
+  <!-- ══════════════════════════════════════════ PART 1: CORE PROBLEMS ══ -->
+  <div class="part-content active" id="part0">
+    <div class="part-panel p1-accent">
+      <div class="part-panel-header">
+        <div class="part-number">1</div>
+        <div>
+          <h3>The Core Problem Each Chapter Solves</h3>
+          <div class="part-desc">What specific entrepreneurial failure mode does this chapter exist to fix?</div>
+        </div>
+      </div>
+      <div class="chapters-grid">
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Ch. 01 · Reading Guide</div>
+          <h4>The False "Execution vs. Thinking" Dichotomy</h4>
+          <p style="font-size:12px;color:#a8a09a;line-height:1.65">Entrepreneurs believe that in a fast digital world, thinking is wasteful and only action counts. This leads to misdirected speed — shooting in the wrong direction, very fast. The chapter resets the mental model: selective, precise thinking is itself a competitive weapon, not a drag on speed.</p>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Ch. 02 · Ideas</div>
+          <h4>Outsourcing Idea Validation to the Wrong Experts</h4>
+          <p style="font-size:12px;color:#a8a09a;line-height:1.65">Founders ask advisors and investors to evaluate their ideas, not realizing those experts are systematically blind to non-traditional digital opportunities. The chapter solves the problem of misplaced deference — teaching you to trust your own informed curiosity over "experienced" opinions grounded in an older world.</p>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Ch. 03 · Competence</div>
+          <h4>The Talent Myth That Stops You Before You Start</h4>
+          <p style="font-size:12px;color:#a8a09a;line-height:1.65">Founders who believe success requires innate talent either give up prematurely or waste resources chasing "great people" rather than building them. The chapter solves the paralysis of self-doubt by reframing competence as something that is developed, borrowed from teammates, and expressed through unique personality.</p>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Ch. 04 · Teams &amp; Leadership</div>
+          <h4>Leadership as Authority Rather Than Earned Trust</h4>
+          <p style="font-size:12px;color:#a8a09a;line-height:1.65">Leaders who believe their title gives them authority destroy team motivation in digital contexts where every member can observe — and route around — poor leadership. The chapter solves the "assigned leader" problem by showing that leadership must be constantly re-earned through behavior, not claimed through position.</p>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Ch. 05 · Why &amp; How</div>
+          <h4>Teams That Share "What" But Not "Why" or "How"</h4>
+          <p style="font-size:12px;color:#a8a09a;line-height:1.65">Most teams align on the product (what) but never discuss the deeper purpose (why) or working methods (how), creating a time-bomb that detonates mid-journey. The chapter provides the diagnostic and the remedy — structured conversations about purpose and method before operational friction tears the team apart.</p>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Ch. 06 · Free Resources</div>
+          <h4>Flying Blind Into a Digitally Disrupted Market</h4>
+          <p style="font-size:12px;color:#a8a09a;line-height:1.65">Entrepreneurs launch without analyzing how digital forces are actively reshaping their competitive landscape, treating the market as static when it is fundamentally dynamic. The rabbit model and Moore's Law give entrepreneurs a structured way to predict — not just observe — disruption before it happens to them.</p>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Ch. 07 · Planning</div>
+          <h4>Mistaking a Sketch for a Business Plan — or Skipping Both</h4>
+          <p style="font-size:12px;color:#a8a09a;line-height:1.65">Founders either waste months on a detailed business plan that becomes obsolete in weeks, or skip planning entirely and "walk into the forest without a rod." The chapter solves the planning paradox: a rough, internally balanced sketch provides orientation and preparation without the false certainty that cripples execution.</p>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Ch. 08 · Development &amp; Marketing</div>
+          <h4>Building in Isolation Until It's "Ready"</h4>
+          <p style="font-size:12px;color:#a8a09a;line-height:1.65">Founders build products in isolation, releasing only when "finished," discovering only then that customers want something different. The chapter solves the isolation trap by fusing development and marketing into a single continuous testing loop with real people from day one.</p>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Ch. 09 · Operations &amp; Feedback</div>
+          <h4>Relying on Slow, Self-Reported Customer Data</h4>
+          <p style="font-size:12px;color:#a8a09a;line-height:1.65">Companies spend weeks running surveys and focus groups to understand behavior, when digital tracking already reveals what people actually do versus what they say. The chapter solves the data lag problem by showing how to design real-time digital feedback loops that replace surveys with behavioral truth.</p>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Ch. 10 · Financing</div>
+          <h4>Treating All Capital as Neutral and Free</h4>
+          <p style="font-size:12px;color:#a8a09a;line-height:1.65">Founders celebrate any investment as validation, not realizing that external capital brings structural incentives (10–30× return demands, speed pressure) that can hijack the venture's direction. The chapter solves financial naïvety by showing exactly what VC capital costs beyond the interest rate — and when to avoid it entirely.</p>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Ch. 11 · Scaling</div>
+          <h4>Designing for the Old Industrial Pyramid</h4>
+          <p style="font-size:12px;color:#a8a09a;line-height:1.65">Founders assume growth requires more people, more management layers, and more structure — replicating the 20th-century corporate pyramid in a 21st-century digital context. The chapter solves the headcount fallacy: digital tools allow ventures to scale revenue and impact without scaling headcount, producing hourglass structures instead of pyramids.</p>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Ch. 12 · Success</div>
+          <h4>Making Profit or Winning the Goal of Daily Work</h4>
+          <p style="font-size:12px;color:#a8a09a;line-height:1.65">Founders who focus on profit and success as the target of daily work ironically achieve less of both — because those outcomes are consequences of process quality, not things that can be directly pursued. The chapter solves the success-focus trap by reorienting around process, service quality, and serial naïvety.</p>
+        </div>
+
+      </div><!-- /chapters-grid -->
+      <div class="part-callout">Across all 12 chapters, the common core problem is: <span>misaligned mental models</span> — thinking in industrial-era frameworks while operating in a digital-era environment.</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ PART 2: STEP-BY-STEP ══ -->
+  <div class="part-content" id="part1">
+    <div class="part-panel p2-accent">
+      <div class="part-panel-header">
+        <div class="part-number">2</div>
+        <div>
+          <h3>The Step-by-Step Method</h3>
+          <div class="part-desc">The chronological sequence for building a digital venture, as reconstructed from the book's argument flow.</div>
+        </div>
+      </div>
+      <div class="chapters-grid">
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Stage 1 · Mindset Reset</div>
+          <h4>Ch. 01 → Set the Right Mental Model First</h4>
+          <ul class="step-list">
+            <li><span class="step-num">1</span>Reject the binary of "think OR act." Accept that smart action reflects smart thinking and that both are always intertwined.</li>
+            <li><span class="step-num">2</span>Identify which decisions in your venture deserve deep thought, which need shallow thought, and which should not be thought about at all — and write this down.</li>
+            <li><span class="step-num">3</span>Commit to precision over volume: spending 5 focused minutes thinking about the right thing beats spending 5 hours on the wrong one.</li>
+          </ul>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Stage 2 · Ideation</div>
+          <h4>Ch. 02 → Find &amp; Validate Your Idea Correctly</h4>
+          <ul class="step-list">
+            <li><span class="step-num">1</span>Start with your own interest, pain, curiosity, or desire — not with a market survey. The strength of your caring is the first signal.</li>
+            <li><span class="step-num">2</span>Spend 3–5 minutes searching the web for anyone already building something similar. If someone exists, that's validation, not disqualification.</li>
+            <li><span class="step-num">3</span>Do not present your idea to "experienced advisors" at this stage. Evaluate it yourself against pain, gain, desire, or fun — not rational need alone.</li>
+            <li><span class="step-num">4</span>Only ask for external feedback once you've already committed enough to be responsible for the outcome.</li>
+          </ul>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Stage 3 · Self &amp; Team</div>
+          <h4>Ch. 03–04 → Build Yourself &amp; Your Team</h4>
+          <ul class="step-list">
+            <li><span class="step-num">1</span>Take a free personality test and identify your "shirt" — your unique identity signature that will define how you show up as a leader and builder.</li>
+            <li><span class="step-num">2</span>Map the competences your venture needs. Identify which you have, which you can develop, and which you must recruit or borrow.</li>
+            <li><span class="step-num">3</span>When building a team, define roles by what they do in context (like the volleyball libero), not by job title.</li>
+            <li><span class="step-num">4</span>Qualify for leadership by demonstrating behavior, not announcing authority. Earn the team's acceptance through actions.</li>
+          </ul>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Stage 4 · Alignment</div>
+          <h4>Ch. 05 → Align on Why and How</h4>
+          <ul class="step-list">
+            <li><span class="step-num">1</span>Before any operational work begins, hold an honest team conversation: "Why, really, do we each want to do this?"</li>
+            <li><span class="step-num">2</span>Separately discuss "how will we work together?" — response times, remote vs. in-person, conflict resolution, decision rights.</li>
+            <li><span class="step-num">3</span>Use the Eisenhower matrix to classify all current tasks: Do / Schedule / Delegate / Eliminate. Enforce this discipline weekly.</li>
+            <li><span class="step-num">4</span>Revisit the why and how every 3–6 months as the venture evolves, since money and success change team members' motivations.</li>
+          </ul>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Stage 5 · Market Analysis</div>
+          <h4>Ch. 06 → Map the Digital Ecosystem</h4>
+          <ul class="step-list">
+            <li><span class="step-num">1</span>Apply Moore's Law to your industry: what will computing power / storage / connectivity cost in 2–5 years? Map the implications.</li>
+            <li><span class="step-num">2</span>Draw your business ecosystem: all actors (competitors, suppliers, customers, substitutes). This is the Australia map before the rabbit.</li>
+            <li><span class="step-num">3</span>Predict where digital disruption will hit each actor, and what role your venture can play in the new equilibrium.</li>
+            <li><span class="step-num">4</span>Use free digital tools (smartphone + search) to research your idea in 3–5 minutes. If you can't find a relevant signal in 5 min, search better.</li>
+          </ul>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Stage 6 · Planning</div>
+          <h4>Ch. 07 → Create a Venture Sketch</h4>
+          <ul class="step-list">
+            <li><span class="step-num">1</span>Open the Business Model Canvas. Complete all 9 blocks with rough (not detailed) estimates. Spend 1–3 days maximum.</li>
+            <li><span class="step-num">2</span>Check for inner balance: if one block has detailed numbers and another is vague, either detail both or leave both rough.</li>
+            <li><span class="step-num">3</span>Answer the key planning questions: rough costs, rough timeline, rough customer profile, rough competition assessment.</li>
+            <li><span class="step-num">4</span>Treat the sketch as a warmup, not a commitment. Athletes stretch before the game; the sketch is your stretch.</li>
+          </ul>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Stage 7 · Build &amp; Test</div>
+          <h4>Ch. 08 → Test Fast with Real People</h4>
+          <ul class="step-list">
+            <li><span class="step-num">1</span>Identify the fastest way to get something — anything — into the hands of real users. A Figma mockup, a landing page, a physical demo.</li>
+            <li><span class="step-num">2</span>Contact 10–20 potential users directly: calls, emails, showing up. Do not wait until the product is "ready."</li>
+            <li><span class="step-num">3</span>Run the Build → Test → Learn loop. Each cycle, either improve the same thing or fundamentally reframe the problem.</li>
+            <li><span class="step-num">4</span>When stuck after failure, ask: is the problem in our iteration, or in our framing of the problem itself? Speedo's lesson: sometimes the whole problem needs redesigning.</li>
+          </ul>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Stage 8 · Operate</div>
+          <h4>Ch. 09 → Replace Surveys with Digital Tracking</h4>
+          <ul class="step-list">
+            <li><span class="step-num">1</span>Identify every point of customer interaction in your venture. For each, ask: can we track this digitally instead of asking about it?</li>
+            <li><span class="step-num">2</span>Design one well-formulated tracking question for each interaction: a Q that you ask only because you genuinely need the answer.</li>
+            <li><span class="step-num">3</span>Build the feedback loop so that operational data directly feeds product development — collapsing the R&D / marketing separation.</li>
+          </ul>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Stage 9 · Fundraising</div>
+          <h4>Ch. 10 → Choose Capital With Eyes Open</h4>
+          <ul class="step-list">
+            <li><span class="step-num">1</span>Ask: do we actually need external capital right now, or can lower-cost digital development extend our runway further?</li>
+            <li><span class="step-num">2</span>If you do raise: learn enough financial literacy to understand what 10–30× return expectations mean for your timeline and direction.</li>
+            <li><span class="step-num">3</span>Model two scenarios before taking VC money — one where the company grows as planned, one where it grows more slowly — and see who controls the board in each.</li>
+          </ul>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Stage 10 · Scale</div>
+          <h4>Ch. 11 → Design for the Hourglass</h4>
+          <ul class="step-list">
+            <li><span class="step-num">1</span>Resist the instinct to hire middle managers when things get complex. Ask: can digital tools (Slack, Notion, automation) replace this coordination layer?</li>
+            <li><span class="step-num">2</span>Map which roles in your venture can be made scalable through digital leverage — and invest in those skills rather than headcount.</li>
+            <li><span class="step-num">3</span>Design for cell structures: autonomous small units that share digital infrastructure, not large departments sharing management.</li>
+          </ul>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Stage 11 · Sustain</div>
+          <h4>Ch. 12 → Orient Around Process, Not Outcome</h4>
+          <ul class="step-list">
+            <li><span class="step-num">1</span>Define your "well-executed play" — the process metric you will celebrate regardless of whether it produced a win today.</li>
+            <li><span class="step-num">2</span>Keep a timing journal: note when you made a key decision, why the timing felt right, and what happened. Use the rabbit model to anticipate future timing windows.</li>
+            <li><span class="step-num">3</span>Practice serial naïvety deliberately: take on one new entrepreneurial micro-challenge every quarter to stay in "beginner's confidence" mode.</li>
+          </ul>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">The Full Arc</div>
+          <h4>Chronological Journey Summary</h4>
+          <ul class="step-list">
+            <li><span class="step-num">→</span><strong style="color:#6ec8b4">Reset mindset</strong> → Find idea you care about → Validate yourself</li>
+            <li><span class="step-num">→</span><strong style="color:#6ec8b4">Build self &amp; team</strong> → Align on why/how → Map market</li>
+            <li><span class="step-num">→</span><strong style="color:#6ec8b4">Sketch the venture</strong> → Test with real people → Build feedback loops</li>
+            <li><span class="step-num">→</span><strong style="color:#6ec8b4">Fund wisely</strong> → Scale as hourglass → Focus on process &amp; repeat</li>
+          </ul>
+        </div>
+
+      </div>
+      <div class="part-callout">The method is deliberately <span>non-linear</span> — the author expects entrepreneurs to revisit earlier stages constantly. The sequence is a spiral, not a waterfall.</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ PART 3: GOLDEN RULES ══ -->
+  <div class="part-content" id="part2">
+    <div class="part-panel p3-accent">
+      <div class="part-panel-header">
+        <div class="part-number">3</div>
+        <div>
+          <h3>The Golden Rules the Author Repeats</h3>
+          <div class="part-desc">Principles that appear across multiple chapters — the author's non-negotiable convictions about digital entrepreneurship.</div>
+        </div>
+      </div>
+      <div class="chapters-grid">
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Golden Rule 01</div>
+          <h4>"It matters a lot how we aim, when we aim."</h4>
+          <div class="golden-rule"><span class="golden-icon" style="color:#b4c86e">◆</span>Precision beats volume in thinking. A small amount of precisely directed thinking outperforms large amounts of scattered analysis. Repeated in Ch. 1, 3, 5, 7, and 12.</div>
+          <div class="golden-rule"><span class="golden-icon" style="color:#b4c86e">◆</span>Application: before any decision, ask "is this one of the things worth thinking deeply about?" If not, make a quick call and move on.</div>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Golden Rule 02</div>
+          <h4>"Don't ask for advice unless you want to hear it and evaluate it."</h4>
+          <div class="golden-rule"><span class="golden-icon" style="color:#b4c86e">◆</span>You are responsible for your idea. Asking for external validation transfers responsibility and exposes you to systematically wrong expert judgment. Repeated in Ch. 2, 3, and 12.</div>
+          <div class="golden-rule"><span class="golden-icon" style="color:#b4c86e">◆</span>Application: if you ask for feedback, decide in advance exactly how you will evaluate it — and be prepared to override it with your own conviction.</div>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Golden Rule 03</div>
+          <h4>"Experience is situational. A smart person in one situation can be off-track in another."</h4>
+          <div class="golden-rule"><span class="golden-icon" style="color:#b4c86e">◆</span>Expert authority is domain-specific. No one has universal credibility in a world being continuously reshaped by digital powers. Echoed in Ch. 2, 4, 6, and 10.</div>
+          <div class="golden-rule"><span class="golden-icon" style="color:#b4c86e">◆</span>Application: when evaluating advice, always ask "does this person have direct digital-era experience in this specific context?" If no — weight their input accordingly.</div>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Golden Rule 04</div>
+          <h4>"As humans we not only are — we become."</h4>
+          <div class="golden-rule"><span class="golden-icon" style="color:#b4c86e">◆</span>Competence, personality, and leadership are not fixed at birth. They are developed through deliberate practice, environment, and iteration. Core theme in Ch. 3, 4, and 12.</div>
+          <div class="golden-rule"><span class="golden-icon" style="color:#b4c86e">◆</span>Application: replace "I'm not a X person" with "I haven't practised X enough yet" — then decide whether it's worth practising or worth hiring for.</div>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Golden Rule 05</div>
+          <h4>"A lot of things are a waste of time to think too much about. Other things deserve far more thought."</h4>
+          <div class="golden-rule"><span class="golden-icon" style="color:#b4c86e">◆</span>Radical selectivity of attention is the core skill the author prescribes throughout the book. Thinking has asymmetric returns — some thinking is enormously valuable; most is not. Ch. 1, 5, 6, 7.</div>
+          <div class="golden-rule"><span class="golden-icon" style="color:#b4c86e">◆</span>Application: maintain a personal "worth thinking about" list — items that deserve deliberate reflection — and ruthlessly prune everything else to quick decisions or delegation.</div>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Golden Rule 06</div>
+          <h4>"A sketch is just a sketch. It is not a plan."</h4>
+          <div class="golden-rule"><span class="golden-icon" style="color:#b4c86e">◆</span>Planning in digital times is preparation, not prediction. A sketch gives direction without false certainty. Treating it as a commitment is what turns useful preparation into dangerous rigidity. Ch. 7, 8.</div>
+          <div class="golden-rule"><span class="golden-icon" style="color:#b4c86e">◆</span>Application: any document labeled a "business plan" should be mentally relabeled a "current best hypothesis." Revisit it monthly and expect it to change.</div>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Golden Rule 07</div>
+          <h4>"The only way to truly know what works is to test with real people."</h4>
+          <div class="golden-rule"><span class="golden-icon" style="color:#b4c86e">◆</span>Internal analysis, however good, cannot substitute for real-world user testing. The LinkedIn example — where even LinkedIn didn't know the economic value of profile-viewing until they observed it — is repeated as proof. Ch. 8, 9.</div>
+          <div class="golden-rule"><span class="golden-icon" style="color:#b4c86e">◆</span>Application: set a rule — no assumption about user behavior counts until it has been confirmed by at least one real user interaction.</div>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Golden Rule 08</div>
+          <h4>"Profit is a consequence, never a cause."</h4>
+          <div class="golden-rule"><span class="golden-icon" style="color:#b4c86e">◆</span>Businesses that serve people well generate profit as a byproduct. Businesses that pursue profit directly tend to cut corners on the service that produces it. Ch. 12 — but implicit from Ch. 2 onward.</div>
+          <div class="golden-rule"><span class="golden-icon" style="color:#b4c86e">◆</span>Application: remove "revenue" from your venture's primary KPI in the first 12–18 months. Replace it with a service-quality metric that, if maximized, inevitably produces revenue later.</div>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Golden Rule 09</div>
+          <h4>"We can rely on people changing their preferences if we give them something mind-blowingly better for far less."</h4>
+          <div class="golden-rule"><span class="golden-icon" style="color:#b4c86e">◆</span>Customer behavior change does not require marketing persuasion — it happens automatically when the value differential is sufficiently dramatic. Spotify vs. CDs is the core example. Ch. 6, 9.</div>
+          <div class="golden-rule"><span class="golden-icon" style="color:#b4c86e">◆</span>Application: ask of your venture — is our offer 5–10× better, or just marginally better? If marginal, you'll need expensive marketing. If transformational, behavior will change without it.</div>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Golden Rule 10</div>
+          <h4>"The longer we wait, the higher the barrier we create for ourselves."</h4>
+          <div class="golden-rule"><span class="golden-icon" style="color:#b4c86e">◆</span>Fear of starting accumulates with experience, not with age. Serial naïvety — deliberately preserving the courage of not knowing how hard it is — is a learnable, practicable skill. Ch. 12, 3.</div>
+          <div class="golden-rule"><span class="golden-icon" style="color:#b4c86e">◆</span>Application: set a date by which you will have taken the first concrete action on your idea. Tell someone. The exposure to doing it reduces the fear of doing it again.</div>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Golden Rule 11</div>
+          <h4>"Think about what really matters. Free lunches have always been seriously difficult to find."</h4>
+          <div class="golden-rule"><span class="golden-icon" style="color:#b4c86e">◆</span>Every resource — capital, advice, attention — comes with a cost. The only question is whether the cost is visible or hidden. VC capital, "free" platforms, and "helpful" advisors all have embedded costs. Ch. 6, 10.</div>
+          <div class="golden-rule"><span class="golden-icon" style="color:#b4c86e">◆</span>Application: before accepting any "free" resource (capital, introductions, platforms), spend 15 minutes mapping the hidden costs. What will this resource expect from you in return?</div>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Golden Rule 12</div>
+          <h4>"If we're working on things we care about, it is seriously difficult to 'lose.'"</h4>
+          <div class="golden-rule"><span class="golden-icon" style="color:#b4c86e">◆</span>Working on problems you genuinely care about means that even a "failed" venture produces personal growth, relationships, knowledge, and self-esteem. The downside is bounded; the upside is open-ended. Ch. 2, 7, 12.</div>
+          <div class="golden-rule"><span class="golden-icon" style="color:#b4c86e">◆</span>Application: if your venture idea doesn't produce genuine personal excitement, ask whether the excitement is absent because of fear or because you genuinely don't care — and act differently in each case.</div>
+        </div>
+
+      </div>
+      <div class="part-callout">The most-repeated rule across the entire book: <span>"Aim before you shoot — but don't spend your whole life aiming."</span></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ PART 4: MISTAKES ══ -->
+  <div class="part-content" id="part3">
+    <div class="part-panel p4-accent">
+      <div class="part-panel-header">
+        <div class="part-number">4</div>
+        <div>
+          <h3>Mistakes to Avoid</h3>
+          <div class="part-desc">The failure patterns the author documents — through case studies, cautionary tales, and counterexamples — that you must actively guard against.</div>
+        </div>
+      </div>
+      <div class="chapters-grid">
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Mindset Mistakes · Ch. 01</div>
+          <h4>Treating "Just Execute" as the Full Strategy</h4>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>Adopting the "execution is everything, thinking is wasteful" mantra without distinguishing between thinking that matters and thinking that doesn't. This produces fast movement in the wrong direction.</div>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>Throwing the baby out with the bathwater: eliminating all planning and thinking because some planning was inefficient in the old world. The biathlete's lesson — core strength enables faster shooting — applies here.</div>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Idea Mistakes · Ch. 02</div>
+          <h4>Delegating Your Conviction to Advisors</h4>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>Asking experienced investors or executives whether your idea is viable, then discarding it when they say no — as the Winklevoss brothers tried to get Larry Summers to validate Facebook for them. Summers said no. Facebook happened anyway.</div>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>Only pursuing ideas that address an obvious, stated consumer "need." Snapchat didn't fill a need. Spotify was not needed. Restricting ideation to rational needs eliminates the most interesting digital opportunities.</div>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>Assuming competition means your idea is bad. Finding someone else working on something similar is evidence the problem is real, not a reason to quit.</div>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Competence Mistakes · Ch. 03</div>
+          <h4>The Talent Trap and the Holmes Mistake</h4>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>Believing talent is a prerequisite rather than a byproduct of development. Waiting until you feel "talented enough" before starting means never starting.</div>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>Wearing someone else's "shirt" — as Elisabeth Holmes wore Steve Jobs's turtleneck and mannerisms — rather than developing and expressing an authentic personal identity. Borrowed personas eventually collapse under scrutiny.</div>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>Overvaluing formal credentials (the old MBA model) as indicators of entrepreneurial competence, when the relevant skills are often not taught in any traditional educational program.</div>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Team Mistakes · Ch. 04</div>
+          <h4>Leadership by Title, Not by Behavior</h4>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>Assuming a "leadership position" automatically confers leadership. David Blatt's coaching example — fired because LeBron James didn't accept him — shows that leadership requires team acceptance, not org chart position.</div>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>Building a team of "similar people" for harmony rather than complementary roles for function. The volleyball libero teaches that the most valuable team member may be the one who never scores directly.</div>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>Trying to "manage" motivation with money. Motivation is contagious and behavioral, not transactional — a leader who is genuinely motivated inspires it; one who is not cannot buy it.</div>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Alignment Mistakes · Ch. 05</div>
+          <h4>Skipping the Why and How Conversations</h4>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>Boo.com's founders raised $100M+ and focused entirely on "what" — fashion e-commerce — without a shared, honest "why" that could survive unexpected adversity. When the dotcom bust hit, there was nothing deep enough to hold the team together.</div>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>Having the "why" conversation once and never returning to it. As the author warns, people's "why" changes when they get (or don't get) money, success, or recognition — and an outdated "why" becomes a hidden faultline.</div>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>Treating "how we work" as obvious or self-evident. The small things — who responds to what, when, how — are what marriages (and teams) actually break over, not philosophical disagreements.</div>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Analysis Mistakes · Ch. 06</div>
+          <h4>Static Thinking in a Dynamic Ecosystem</h4>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>Making a "big business plan" that assumes the competitive environment will remain frozen while you build. In a Moore's Law world, the landscape will have shifted significantly by the time any medium-term plan executes.</div>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>Underestimating how dramatically and quickly entire industries can be reorganized when digital disruption "arrives" — the rabbit model shows that the disruption doesn't ask permission and doesn't wait for incumbents to be ready.</div>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>Dismissing competitors that approach the same market from a completely different angle — the non-digital competitor who doesn't understand your space is often more dangerous than the obvious direct competitor.</div>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Planning Mistakes · Ch. 07</div>
+          <h4>Precisely Wrong Rather Than Roughly Right</h4>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>Spending weeks or months detailing a venture plan with specific financial projections — 2.34 revenue multiples, precise cost structures — before a single real customer has confirmed any assumption. This false precision is worse than no precision.</div>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>Creating a sketch that is detailed in some dimensions (e.g. financials) and vague in others (e.g. team competences). Inner imbalance in a sketch signals avoidance — focusing on what's comfortable, not what matters.</div>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>Björn Borg's wooden racket mistake — getting "stuck in the toolbox." Using planning frameworks (SWOT, Porter's Five Forces) out of habit and comfort rather than because they're the best tools for your specific digital context today.</div>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Development Mistakes · Ch. 08</div>
+          <h4>The "Build It and They Will Come" Trap</h4>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>Developing a complete product in isolation before showing it to any real user. Eric Ries's own experience — writing code for a long time before discovering it wasn't valued — is the canonical version of this mistake.</div>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>After a failed test, immediately iterating on the same solution rather than questioning whether the problem framing itself is wrong. Speedo didn't iterate on a better full-body swimsuit — they redesigned the entire category into a system.</div>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>Treating "glorious days" of intense effort as the definition of progress. Archery competitors shoot 300 arrows a day — but the quality and precision of each shot matters far more than the volume.</div>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Operations Mistakes · Ch. 09</div>
+          <h4>Surveying Instead of Tracking</h4>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>Running customer surveys as the primary method of understanding behavior in a context where behavioral tracking is faster, cheaper, and more honest. What people say they do and what they actually do are systematically different (the book cites "Everybody Lies" by Seth Stephens-Davidowitz).</div>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>Designing surveys with poorly considered questions — questions asked out of habit rather than genuine need. A bad Q produces a bad A, which produces bad decisions.</div>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>Keeping R&D, marketing, and operations as separate functions when digital feedback loops can collapse all three into a single adaptive system — missing the structural advantage that digital-native ventures possess.</div>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Finance Mistakes · Ch. 10</div>
+          <h4>Celebrating Capital as Validation</h4>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>Treating a VC investment as proof that the venture is on the right track. Anna, Calle, and Sven's story shows that VC money can be the beginning of losing control of the venture's direction — not the crowning moment of success.</div>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>Not modeling what happens to your ownership and decision rights if the venture grows more slowly than projected. Most founders model the optimistic case; VC terms are written for the pessimistic one.</div>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>Assuming you need significant capital to start. In the digital era, development costs have fallen dramatically — many ventures can reach meaningful test stages without external funding, preserving optionality and control.</div>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Scaling Mistakes · Ch. 11</div>
+          <h4>Hiring Your Way to Complexity</h4>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>Scaling headcount proportionally with revenue, building a management pyramid that consumes the efficiency gains that digital tools provide. Waze's $1.3B exit with fewer than 100 employees is the counterexample the author repeats.</div>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>Learning "organizational theory" (the MBA staple of structuring large corporations) during the early phase of a venture — this knowledge is largely inapplicable to small digital teams and encourages premature formalization.</div>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>Trying to manage strong individual contributors ("difficult people" like Zlatan) with standard hierarchical approaches, rather than matching them with peers strong enough to hold their own — the only thing that actually works with genuinely exceptional people.</div>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Success Mistakes · Ch. 12</div>
+          <h4>Making the Destination the Daily Focus</h4>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>Treating profit, revenue, or "success" as the primary daily objective. Bill Walsh's principle — celebrate the well-executed play, not only the win — shows that process focus produces better outcomes than outcome focus.</div>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>Getting too fixated on timing as something that must be "perfect" before starting. Timing matters, but it can never be fully controlled — and waiting for the perfect moment is the most common way entrepreneurs miss the window entirely.</div>
+          <div class="mistake-item"><span class="mistake-icon">✗</span>Letting accumulated experience make you more afraid, not less. The counterintuitive lesson: serial entrepreneurs succeed partly because they've learned to deliberately ignore how difficult the journey is — a naïvety that must be preserved, not cured.</div>
+        </div>
+
+      </div>
+      <div class="part-callout">The single most costly mistake documented across the book: <span>moving fast in the wrong direction</span> — the precise failure mode the title exists to prevent.</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ PART 5: ACTIONABLE ══ -->
+  <div class="part-content" id="part4">
+    <div class="part-panel p5-accent">
+      <div class="part-panel-header">
+        <div class="part-number">5</div>
+        <div>
+          <h3>Actionable Lessons You Can Apply Today</h3>
+          <div class="part-desc">Exact implementation guidance — not what to think, but precisely what to do, when, and how, drawn directly from the book's arguments and case studies.</div>
+        </div>
+      </div>
+      <div class="chapters-grid">
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Action 01 · Today</div>
+          <h4>Run the 5-Minute Idea Audit</h4>
+          <div class="action-item">
+            <div class="action-title">The Book's Basis</div>
+            <div class="action-how">Ch. 2 — The author shows that the most valuable digital ideas (Spotify, Snapchat) were dismissed by experts as non-needs. Your own curiosity is a more reliable signal than expert opinion.</div>
+          </div>
+          <div class="action-item">
+            <div class="action-title">Exactly How to Do It</div>
+            <div class="action-how"><strong>Step 1:</strong> Write down the venture idea, problem, or opportunity you keep thinking about. <strong>Step 2:</strong> Set a 5-minute timer and search for it on the web — look for who is already building something similar. <strong>Step 3:</strong> If you find competitors, write down: "This confirms the problem is real." If you find no one, search more creatively — you may be using the wrong keywords. <strong>Step 4:</strong> Write one sentence: "I care about this because ___." If you can't complete it honestly, reconsider the idea.</div>
+          </div>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Action 02 · This Week</div>
+          <h4>Map Your Thinking — and Radically Prioritize It</h4>
+          <div class="action-item">
+            <div class="action-title">The Book's Basis</div>
+            <div class="action-how">Ch. 1 &amp; 5 — The Eisenhower matrix and the book's central thesis both show that most entrepreneurs think about the wrong things for too long. Selectivity of attention is itself a competitive advantage.</div>
+          </div>
+          <div class="action-item">
+            <div class="action-title">Exactly How to Do It</div>
+            <div class="action-how"><strong>Step 1:</strong> List every decision or question your venture currently faces. <strong>Step 2:</strong> Sort each into one of three buckets: A) Worth deep reflection (max 3 items), B) Make a quick call and move on, C) Not worth thinking about — delegate or drop. <strong>Step 3:</strong> Block 30–60 minutes this week for Bucket A items only. Spend zero deliberate time on Bucket C. <strong>Step 4:</strong> Repeat this audit every Monday morning for 4 weeks. Notice how your categorization improves.</div>
+          </div>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Action 03 · This Week</div>
+          <h4>Have the Why and How Conversations With Your Team</h4>
+          <div class="action-item">
+            <div class="action-title">The Book's Basis</div>
+            <div class="action-how">Ch. 5 — Boo.com had $100M+ and collapsed partly because the team never explicitly aligned on purpose and working methods. This 90-minute conversation costs nothing and prevents the most common team failure mode.</div>
+          </div>
+          <div class="action-item">
+            <div class="action-title">Exactly How to Do It</div>
+            <div class="action-how"><strong>Step 1:</strong> Schedule a 90-minute session with your co-founder(s) or core team. No slides. <strong>Step 2 (45 min):</strong> Each person answers out loud: "Why, really, do I want to do this? What would make me quit?" Listen without judgment. <strong>Step 3 (30 min):</strong> Agree on 3–5 explicit "how we work" rules: response time expectations, remote/in-person balance, decision rights, conflict process. Write them down. <strong>Step 4:</strong> Set a calendar reminder for 3 months out to revisit both conversations.</div>
+          </div>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Action 04 · This Month</div>
+          <h4>Build and Run Your First Real-User Test</h4>
+          <div class="action-item">
+            <div class="action-title">The Book's Basis</div>
+            <div class="action-how">Ch. 8 — The author (via Ries) is unambiguous: the only way to actually know whether something works is to test it with real people. Not surveys. Not focus groups. Real behavior observed in real context.</div>
+          </div>
+          <div class="action-item">
+            <div class="action-title">Exactly How to Do It</div>
+            <div class="action-how"><strong>Step 1:</strong> Identify the single most uncertain assumption in your venture (e.g. "people will pay €X for this"). <strong>Step 2:</strong> Design the cheapest possible test of that assumption — a landing page, a mock demo, a paper prototype, a phone call. <strong>Step 3:</strong> Contact 10 real potential users this week. Not friends. Not family. Real strangers in your target group — call, email, message on LinkedIn. <strong>Step 4:</strong> Run the test. Record what people actually do, not what they say they would do. <strong>Step 5:</strong> Decide: iterate on the same approach, or reframe the whole problem?</div>
+          </div>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Action 05 · This Month</div>
+          <h4>Replace One Survey With a Digital Tracking Loop</h4>
+          <div class="action-item">
+            <div class="action-title">The Book's Basis</div>
+            <div class="action-how">Ch. 9 — Spotify knows your most-played songs better than you do. Scania knows how their trucks are used in real time. Any entrepreneur who relies primarily on what customers say rather than what they do is operating with severely lagged, distorted data.</div>
+          </div>
+          <div class="action-item">
+            <div class="action-title">Exactly How to Do It</div>
+            <div class="action-how"><strong>Step 1:</strong> Identify one customer behavior you currently measure through a survey or self-report. <strong>Step 2:</strong> Ask: "Can this behavior be tracked digitally instead — through analytics, app events, email open rates, click patterns?" <strong>Step 3:</strong> Set up the tracking (Google Analytics, Mixpanel, Hotjar, or even a simple spreadsheet of observed behaviors). <strong>Step 4:</strong> Run both for 30 days. Compare what the survey says vs. what the tracking shows. Act on the tracking data.</div>
+          </div>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Action 06 · This Month</div>
+          <h4>Apply the Rabbit Model to Your Competitive Landscape</h4>
+          <div class="action-item">
+            <div class="action-title">The Book's Basis</div>
+            <div class="action-how">Ch. 6 — Moore's Law gives entrepreneurs a rare, reliable tool for forward-looking analysis. The rabbit model predicts how all actors in a business ecosystem will reposition as digital power compounds.</div>
+          </div>
+          <div class="action-item">
+            <div class="action-title">Exactly How to Do It</div>
+            <div class="action-how"><strong>Step 1:</strong> Draw a simple map of your industry ecosystem: your venture, 3–5 competitors, 2–3 key suppliers, your customer segments, and any platform intermediaries. <strong>Step 2:</strong> Ask of each actor: "What happens to their position if computing power / connectivity doubles in the next 2 years?" Write one prediction per actor. <strong>Step 3:</strong> Identify which actors will be disrupted (like the rabbit's prey) and which can exploit the shift (like the predators that eventually balance the ecosystem). <strong>Step 4:</strong> Position your venture to fill a role that the new equilibrium will need — before the disruption fully arrives.</div>
+          </div>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Action 07 · This Month</div>
+          <h4>Create Your Venture Sketch in 3 Days</h4>
+          <div class="action-item">
+            <div class="action-title">The Book's Basis</div>
+            <div class="action-how">Ch. 7 — A painter's sketch is not the finished work — it's the preparation. A venture sketch gives you direction without false precision, stretches all necessary planning muscles, and can be completed with today's digital tools in days, not months.</div>
+          </div>
+          <div class="action-item">
+            <div class="action-title">Exactly How to Do It</div>
+            <div class="action-how"><strong>Day 1:</strong> Download a Business Model Canvas template (free at Strategyzer). Fill in all 9 boxes with rough estimates — no detailed numbers. <strong>Day 2:</strong> Answer the 5 planning questions in Ch. 7: rough development costs, rough timeline, rough customer profile, rough competition map, rough marketing approach. All answers should be of the same "roughness level" — inner balance matters. <strong>Day 3:</strong> Review: is there any box that is suspiciously vague? That's the part you're avoiding — address it now, not later. Write "Current Best Hypothesis — [date]" at the top.</div>
+          </div>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Action 08 · Ongoing</div>
+          <h4>Practise Serial Naïvety Deliberately</h4>
+          <div class="action-item">
+            <div class="action-title">The Book's Basis</div>
+            <div class="action-how">Ch. 12 &amp; 3 — The author describes serial naïvety as a learnable skill: acting as if you don't fully know how hard the journey will be, because that willingness to act is itself what produces the experience that later makes you better. CBT-style exposure therapy is the mechanism.</div>
+          </div>
+          <div class="action-item">
+            <div class="action-title">Exactly How to Do It</div>
+            <div class="action-how"><strong>Step 1:</strong> Identify one entrepreneurial action you've been postponing because it feels scary or uncertain (e.g. making the first cold call, publishing the first post, approaching the first investor). <strong>Step 2:</strong> Do it today — not perfectly, not when ready. Just do it. <strong>Step 3:</strong> Note that you survived. The fear was real, but the consequence was bounded. <strong>Step 4:</strong> Schedule one more similarly scary action for next week. Repeat monthly. Over 6 months, you will have built the behavioral muscle of acting despite uncertainty — the single most portable skill in entrepreneurship.</div>
+          </div>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Action 09 · Ongoing</div>
+          <h4>Find and Track Your Own Shoes</h4>
+          <div class="action-item">
+            <div class="action-title">The Book's Basis</div>
+            <div class="action-how">Ch. 3 &amp; 4 — The author uses the "shoe-tracking" metaphor (AND1's story) to argue that regularly reflecting on your own strengths, weaknesses, and unique identity — your "shirt" — is itself a competitive advantage that compounds over time.</div>
+          </div>
+          <div class="action-item">
+            <div class="action-title">Exactly How to Do It</div>
+            <div class="action-how"><strong>Step 1:</strong> Take a free personality assessment (the author links to one in Ch. 3). Don't take the results literally — use them as a mirror to start a conversation with yourself. <strong>Step 2:</strong> Write down 3 things you do better than most people you know in your domain. These are your shoes — the skills and traits that are authentically yours. <strong>Step 3:</strong> Write down 3 things you consistently avoid or outsource. These are either things to delegate permanently or things to develop deliberately. <strong>Step 4:</strong> Every quarter, revisit this list. Note what has changed. Your shoes will evolve — track the evolution intentionally.</div>
+          </div>
+        </div>
+
+        <div class="ch-panel">
+          <div class="ch-panel-title">Action 10 · Before Raising Capital</div>
+          <h4>Model the VC Scenario Before You Need It</h4>
+          <div class="action-item">
+            <div class="action-title">The Book's Basis</div>
+            <div class="action-how">Ch. 10 — Anna, Calle, and Sven didn't model what VC ownership dynamics would look like when growth was slower than projected. They lost control of their venture not because the VC was malicious, but because they didn't understand the structure they had accepted.</div>
+          </div>
+          <div class="action-item">
+            <div class="action-title">Exactly How to Do It</div>
+            <div class="action-how"><strong>Step 1:</strong> Before speaking to any investor, build a simple cap table: who owns what percentage today, and what happens after each round of dilution. <strong>Step 2:</strong> Model two scenarios: (A) the venture hits targets — what does your ownership look like at exit? (B) Growth is 50% of projections — who holds the majority now? At what point do you lose decision rights? <strong>Step 3:</strong> Ask yourself: can the venture reach a meaningful milestone without external capital, using lower-cost digital development? If yes — do that first. Delay the dilution. <strong>Step 4:</strong> If you do raise: negotiate board composition and protective provisions before signing. Know exactly what you are agreeing to.</div>
+          </div>
+        </div>
+
+        <div class="ch-panel" style="grid-column: span 1;">
+          <div class="ch-panel-title">Action 11 · Ongoing</div>
+          <h4>Celebrate Process, Not Just Outcomes</h4>
+          <div class="action-item">
+            <div class="action-title">The Book's Basis</div>
+            <div class="action-how">Ch. 12 — NFL coach Bill Walsh celebrated well-executed plays regardless of whether they resulted in a win. The author identifies this as the psychological infrastructure of sustained high performance: process focus keeps you motivated when outcomes are outside your control.</div>
+          </div>
+          <div class="action-item">
+            <div class="action-title">Exactly How to Do It</div>
+            <div class="action-how"><strong>Step 1:</strong> Define 2–3 "well-executed play" metrics for your venture — process behaviors you can control entirely (e.g. "we contacted 10 real users this week," "we shipped one test," "we had the why conversation"). <strong>Step 2:</strong> At your weekly team meeting, celebrate these process wins explicitly — before discussing revenue or results. <strong>Step 3:</strong> When an outcome is bad (a failed test, a lost customer), immediately ask "was the process good?" If yes, extract the learning and repeat the process. If no, fix the process — don't just chase the outcome differently. <strong>Step 4:</strong> Remove vanity metrics (social media followers, press mentions) from your primary dashboard. They measure noise, not signal.</div>
+          </div>
+        </div>
+
+        <div class="ch-panel" style="grid-column: span 1;">
+          <div class="ch-panel-title">Synthesis</div>
+          <h4>The Single Most Actionable Page in the Book</h4>
+          <div class="action-item">
+            <div class="action-title">If You Do Nothing Else</div>
+            <div class="action-how">The author's ultimate prescription, assembled from all 12 chapters, can be reduced to one weekly discipline: <strong>Every Monday morning, ask three questions:</strong></div>
+          </div>
+          <ul class="step-list" style="margin-top:10px">
+            <li><span class="step-num">Q1</span><strong style="color:#c8b8d8">Is my aim still correct?</strong> Am I still working on the problem I genuinely care about, in the right direction?</li>
+            <li><span class="step-num">Q2</span><strong style="color:#c8b8d8">Did I test something real this week?</strong> Did real users interact with my venture in any form?</li>
+            <li><span class="step-num">Q3</span><strong style="color:#c8b8d8">Did I improve my how?</strong> Did I work more effectively than last week — not just harder?</li>
+          </ul>
+          <div style="margin-top:14px;font-size:11px;color:var(--text-dim);font-family:'DM Mono',monospace;line-height:1.6">If you can answer yes to all three, you are practicing the book's core method. If any answer is no, that is your priority for the week ahead.</div>
+        </div>
+
+      </div>
+      <div class="part-callout">The author's implicit commitment: <span>all 11 actions above can be started with zero budget</span> — by design, for the digital entrepreneurship era.</div>
+    </div>
+  </div>
+
+</section>
+
+<footer>
+  <div class="ft-l">Senior Book Analysis &nbsp;·&nbsp; Aim First, Shoot Second</div>
+  <div class="ft-r">12 Chapters &nbsp;·&nbsp; 12 Diagrams &nbsp;·&nbsp; 5-Part Consultant Framework</div>
+</footer>
+
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'dark',
+    themeVariables: {
+      background: '#111111',
+      primaryColor: '#2a2010',
+      primaryTextColor: '#c8a96e',
+      primaryBorderColor: '#c8a96e',
+      lineColor: '#5a5652',
+      secondaryColor: '#101a2a',
+      tertiaryColor: '#1a2a1a',
+      edgeLabelBackground: '#1a1a1a',
+      fontFamily: 'DM Mono, monospace',
+      fontSize: '12px'
+    }
+  });
+
+  function showPart(index) {
+    // Hide all content panels
+    document.querySelectorAll('.part-content').forEach(function(el) {
+      el.classList.remove('active');
+    });
+    // Deactivate all tabs
+    document.querySelectorAll('.part-tab').forEach(function(el) {
+      el.classList.remove('active');
+    });
+    // Show the selected panel
+    var panel = document.getElementById('part' + index);
+    if (panel) panel.classList.add('active');
+    // Activate the clicked tab
+    var tabs = document.querySelectorAll('.part-tab');
+    if (tabs[index]) tabs[index].classList.add('active');
+    // Smooth scroll to the consultant section
+    var section = document.querySelector('.consultant-section');
+    if (section) {
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+</script>
+</body>
+</html>
